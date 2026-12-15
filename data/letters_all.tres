@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LetterSet" format=3 uid="uid://dknogyvfsmfbd"]
+
+[ext_resource type="Script" uid="uid://ckesj1whkwe31" path="res://scripts/core/letter_set.gd" id="1_lpepm"]
+
+[resource]
+script = ExtResource("1_lpepm")
+letters = Array[String](["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "Ñ", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"])
+metadata/_custom_type_script = "uid://ckesj1whkwe31"

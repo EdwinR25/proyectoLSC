@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ddjdybqru3vkl"]
+
+[ext_resource type="PackedScene" uid="uid://bns3h0acnu12w" path="res://assets/models/hand_cartoon/cartoon_hand.glb" id="1_05sa4"]
+[ext_resource type="Script" uid="uid://bnpaxo8l8587f" path="res://scripts/components/hand_viewer.gd" id="1_x30ei"]
+[ext_resource type="PackedScene" uid="uid://dv3ea0ohwnrx6" path="res://assets/models/hand_realistic/hand.glb" id="2_ci2tu"]
+
+[node name="HandViewportContainer" type="SubViewportContainer" unique_id=2133071717]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+script = ExtResource("1_x30ei")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=779940876]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1080, 1080)
+render_target_update_mode = 4
+
+[node name="World3D" type="Node3D" parent="SubViewport" unique_id=451258330]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport/World3D" unique_id=1322711884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 19.653166)
+current = true
+fov = 60.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport/World3D" unique_id=1359857666]
+transform = Transform3D(0.69426453, 0.4079104, -0.59296364, -0.10267209, 0.8715873, 0.47936824, 0.7123589, -0.27192757, 0.6469932, -3.6859438, 1.7839681, 3.5387483)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="SubViewport/World3D" unique_id=321189553]
+transform = Transform3D(0.6509526, -0.30552197, 0.6949224, -0.10267209, 0.87158734, 0.47936833, -0.75214314, -0.3833951, 0.53599334, 11.010465, 1.7839681, 3.5387483)
+light_energy = 0.5
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="SubViewport/World3D" unique_id=257656301]
+transform = Transform3D(0.9615675, 0.21033674, -0.17648372, -0.26603693, 0.55474204, -0.78834367, -0.0679147, 0.8049968, 0.5893792, -0.38268185, -12.47154, 8.427498)
+light_energy = 0.5
+
+[node name="Pivot" type="Node3D" parent="SubViewport/World3D" unique_id=1040026764]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CartoonHand" parent="SubViewport/World3D/Pivot" unique_id=563140956 instance=ExtResource("1_05sa4")]
+visible = false
+
+[node name="Hand" parent="SubViewport/World3D/Pivot" unique_id=1508532881 instance=ExtResource("2_ci2tu")]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cmo7qib3kwck4"]
+
+[ext_resource type="Script" uid="uid://b7i5jpxleqyad" path="res://scripts/autoload/audio_manager.gd" id="1_dwcjb"]
+[ext_resource type="AudioStream" uid="uid://ctp4o2l2bi0ln" path="res://assets/audio/sfx/comboUp.mp3" id="2_hhkxr"]
+[ext_resource type="AudioStream" uid="uid://d20g8wvcck2di" path="res://assets/audio/sfx/correctEvent.mp3" id="3_ccgl5"]
+[ext_resource type="AudioStream" uid="uid://cp1ndx1ax5qbi" path="res://assets/audio/sfx/wrongEvent.wav" id="4_dka11"]
+[ext_resource type="AudioStream" uid="uid://ceb5amyb2ausn" path="res://assets/audio/music/pool_party_loopable.ogg" id="5_ccgl5"]
+
+[node name="AudioManager" type="Node" unique_id=1739358359]
+script = ExtResource("1_dwcjb")
+
+[node name="ComboUp" type="AudioStreamPlayer" parent="." unique_id=1284442354]
+stream = ExtResource("2_hhkxr")
+volume_db = -15.0
+
+[node name="CorrectEvent" type="AudioStreamPlayer" parent="." unique_id=306259102]
+stream = ExtResource("3_ccgl5")
+volume_db = -6.0
+
+[node name="WrongEvent" type="AudioStreamPlayer" parent="." unique_id=1731891598]
+stream = ExtResource("4_dka11")
+volume_db = -23.0
+
+[node name="MusicMenu" type="AudioStreamPlayer" parent="." unique_id=858701651]
+stream = ExtResource("5_ccgl5")
+volume_db = -15.0
+autoplay = true

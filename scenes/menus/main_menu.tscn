@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://bwisvvhrm330l"]
+
+[ext_resource type="Theme" uid="uid://rxixillw8rua" path="res://ui/themes/TemaPrincipal.tres" id="1_2o76q"]
+[ext_resource type="Script" uid="uid://ca7e7rjb7ywuf" path="res://scripts/menus/main_menu.gd" id="2_6bivr"]
+[ext_resource type="Texture2D" uid="uid://bv7na1sgq5u38" path="res://assets/ui/SoundOn.png" id="3_imvie"]
+
+[sub_resource type="Gradient" id="Gradient_e0wy2"]
+colors = PackedColorArray(0.54509807, 0.36078432, 0.9647059, 0.2509804, 0.16470589, 0.11764706, 0.28235295, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gy1gk"]
+gradient = SubResource("Gradient_e0wy2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_puob0"]
+bg_color = Color(0.1764706, 0.13333334, 0.26666668, 0.6)
+border_color = Color(1, 1, 1, 0.13333334)
+corner_radius_top_left = 150
+corner_radius_top_right = 150
+corner_radius_bottom_right = 150
+corner_radius_bottom_left = 150
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vdanu"]
+bg_color = Color(0.1764706, 0.13333334, 0.26666668, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.13333334)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Menu" type="Control" unique_id=1724324108]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -1.0
+offset_right = 3.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_2o76q")
+script = ExtResource("2_6bivr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2103838175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.0627451, 0.2, 1)
+
+[node name="LightBackground" type="TextureRect" parent="." unique_id=158634756]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_gy1gk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="UpperCircle" type="Panel" parent="." unique_id=1025130592]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+offset_left = -121.0
+offset_top = -107.0
+offset_right = 129.0
+offset_bottom = 143.0
+scale = Vector2(1.706965, 1.706965)
+theme_override_styles/panel = SubResource("StyleBoxFlat_puob0")
+
+[node name="DownCircle" type="Panel" parent="." unique_id=1548078956]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 551.0001
+offset_top = 192.0
+offset_right = 801.0001
+offset_bottom = 442.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.1415505, 2.1415505)
+theme_override_styles/panel = SubResource("StyleBoxFlat_puob0")
+
+[node name="CentralPanel" type="PanelContainer" parent="." unique_id=1083640541]
+custom_minimum_size = Vector2(550, 450)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -225.0
+offset_right = 275.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2709599, 1.2709599)
+pivot_offset = Vector2(275, 225)
+theme_override_styles/panel = SubResource("StyleBoxFlat_vdanu")
+
+[node name="ButtonsMarginContainer" type="MarginContainer" parent="CentralPanel" unique_id=996712202]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ButtonsVBoxContainer" type="VBoxContainer" parent="CentralPanel/ButtonsMarginContainer" unique_id=1076174946]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="CentralPanel/ButtonsMarginContainer/ButtonsVBoxContainer" unique_id=419755539]
+custom_minimum_size = Vector2(350, 70)
+layout_mode = 2
+text = "JUGAR"
+
+[node name="LibraryButton" type="Button" parent="CentralPanel/ButtonsMarginContainer/ButtonsVBoxContainer" unique_id=1117314278]
+custom_minimum_size = Vector2(350, 70)
+layout_mode = 2
+text = "BIBLIOTECA"
+
+[node name="ExitMarginContainer" type="MarginContainer" parent="." unique_id=1761628279]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 671.0
+offset_top = 337.0
+offset_right = 851.0
+offset_bottom = 427.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="ExitButton" type="Button" parent="ExitMarginContainer" unique_id=426835513]
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_font_sizes/font_size = 30
+text = "SALIR
+"
+
+[node name="SoundMarginContainer" type="MarginContainer" parent="." unique_id=1516808841]
+custom_minimum_size = Vector2(180, 60)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 821.0001
+offset_top = -454.0
+offset_right = 1001.0001
+offset_bottom = -364.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.495847, 1.495847)
+pivot_offset = Vector2(90.68848, 42.11539)
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="TextureButton" type="TextureButton" parent="SoundMarginContainer" unique_id=2068874811]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("3_imvie")
+
+[connection signal="pressed" from="CentralPanel/ButtonsMarginContainer/ButtonsVBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CentralPanel/ButtonsMarginContainer/ButtonsVBoxContainer/LibraryButton" to="." method="_on_library_button_pressed"]
+[connection signal="pressed" from="ExitMarginContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="SoundMarginContainer/TextureButton" to="." method="_on_sound_button_pressed"]

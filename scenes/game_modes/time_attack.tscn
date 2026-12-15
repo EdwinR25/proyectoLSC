@@ -1,0 +1,402 @@
+[gd_scene format=3 uid="uid://dfxvt5fcp17h1"]
+
+[ext_resource type="Script" uid="uid://co4y5hc63vf8u" path="res://scripts/menus/time_attack.gd" id="1_7okbl"]
+[ext_resource type="PackedScene" uid="uid://ddjdybqru3vkl" path="res://scenes/components/hand_viewer.tscn" id="2_hos35"]
+[ext_resource type="Theme" uid="uid://rxixillw8rua" path="res://ui/themes/TemaPrincipal.tres" id="3_r7stt"]
+[ext_resource type="Theme" uid="uid://bavbj6bde831f" path="res://ui/themes/TemaBiblioteca.tres" id="4_7m2qq"]
+
+[sub_resource type="Gradient" id="Gradient_e0wy2"]
+colors = PackedColorArray(0.54509807, 0.36078432, 0.9647059, 0.2509804, 0.16470589, 0.11764706, 0.28235295, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qxrlw"]
+gradient = SubResource("Gradient_e0wy2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrm1d"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(1, 1, 1, 0.09411765)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.13333334)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dryh"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.09411765)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.13333334)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrlw"]
+bg_color = Color(1, 1, 1, 0.09411765)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.13333334)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="Game" type="Control" unique_id=1826979221]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7okbl")
+
+[node name="Background" type="ColorRect" parent="." unique_id=843182429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.0627451, 0.2, 1)
+
+[node name="LightBackground" type="TextureRect" parent="Background" unique_id=961259301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_qxrlw")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ScoreComboHBoxContainer" type="HBoxContainer" parent="." unique_id=1016456810]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 91.0
+offset_bottom = 155.0
+theme_override_constants/separation = 15
+
+[node name="ScorePanel" type="PanelContainer" parent="ScoreComboHBoxContainer" unique_id=146774130]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wrm1d")
+
+[node name="ScoreBoxContainer" type="VBoxContainer" parent="ScoreComboHBoxContainer/ScorePanel" unique_id=916394818]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ScoreTitleLabel" type="Label" parent="ScoreComboHBoxContainer/ScorePanel/ScoreBoxContainer" unique_id=1437678400]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7529412, 0.5176471, 0.9882353, 1)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 28
+text = "Puntaje"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="ScoreComboHBoxContainer/ScorePanel/ScoreBoxContainer/ScoreTitleLabel" unique_id=1297496780]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 0
+offset_left = -9.0
+offset_top = 18.0
+offset_right = 220.0
+offset_bottom = 128.0
+scale = Vector2(0.8338274, 0.8338274)
+pivot_offset = Vector2(97, 59)
+theme_override_colors/font_color = Color(0.65882355, 0.27450982, 0.9647059, 1)
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ComboPanel" type="PanelContainer" parent="ScoreComboHBoxContainer" unique_id=166857388]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3dryh")
+
+[node name="ConboBoxContainer" type="VBoxContainer" parent="ScoreComboHBoxContainer/ComboPanel" unique_id=733405156]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="ComboTitleLabel" type="Label" parent="ScoreComboHBoxContainer/ComboPanel/ConboBoxContainer" unique_id=498051791]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.46666667, 0.65882355, 0.43137255, 1)
+theme_override_font_sizes/font_size = 28
+text = "Combo"
+horizontal_alignment = 1
+
+[node name="ComboLabel" type="Label" parent="ScoreComboHBoxContainer/ComboPanel/ConboBoxContainer/ComboTitleLabel" unique_id=1531339160]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 0
+offset_left = 11.0
+offset_top = 43.0
+offset_right = 161.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandViewport" parent="." unique_id=2133071717 instance=ExtResource("2_hos35")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -540.0
+offset_top = -630.0
+offset_right = 540.0
+offset_bottom = 450.0
+scale = Vector2(1.2340705, 1.2340705)
+pivot_offset = Vector2(540, 576)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1736338101]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -415.0
+offset_top = 304.0
+offset_right = 408.0
+offset_bottom = 331.0
+grow_horizontal = 2
+grow_vertical = 2
+show_percentage = false
+
+[node name="LineEditMarginContainer" type="MarginContainer" parent="." unique_id=1699505966]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -59.99994
+offset_top = -166.99994
+offset_right = 8.000061
+offset_bottom = -135.99994
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(1.98, 1.98)
+
+[node name="LineEditGridContainer" type="GridContainer" parent="LineEditMarginContainer" unique_id=1405868572]
+layout_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="LineEditMarginContainer/LineEditGridContainer" unique_id=1329976460]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98891526, 0.9658858, 0.9364907, 1)
+alignment = 1
+max_length = 1
+caret_blink = true
+
+[node name="FeedbackFlash" type="ColorRect" parent="." unique_id=299078891]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="LayerMenus" type="CanvasLayer" parent="." unique_id=2096099150]
+
+[node name="BackgroundMenus" type="ColorRect" parent="LayerMenus" unique_id=1968826630]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="GameStartPanel" type="PanelContainer" parent="LayerMenus" unique_id=44872245]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(550, 450)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -281.0
+offset_top = -336.5
+offset_right = 281.0
+offset_bottom = 336.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(275, 225)
+theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
+
+[node name="GameStartContainer" type="MarginContainer" parent="LayerMenus/GameStartPanel" unique_id=1118967551]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="GameStartBoxContainer" type="VBoxContainer" parent="LayerMenus/GameStartPanel/GameStartContainer" unique_id=1369022151]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="GameStartTitleLabel" type="Label" parent="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer" unique_id=384719318]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65895414, 0.27546778, 0.96448725, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 80
+text = "¡Iniciar juego!"
+horizontal_alignment = 1
+
+[node name="GameStartSeparator" type="HSeparator" parent="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer" unique_id=2019068567]
+modulate = Color(1, 0.7176471, 1, 1)
+layout_mode = 2
+
+[node name="GameStartLabel" type="Label" parent="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer" unique_id=1025303841]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Practica el abecedario LSC"
+horizontal_alignment = 1
+
+[node name="ChangeHandButton" type="Button" parent="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer" unique_id=899742752]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_r7stt")
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+text = "SELECCIONAR MANO"
+
+[node name="StartButton" type="Button" parent="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer" unique_id=1577151453]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_r7stt")
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+text = "EMPEZAR"
+
+[node name="BackButton" type="Button" parent="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer" unique_id=119843115]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("4_7m2qq")
+theme_override_colors/font_outline_color = Color(0.46666667, 0.65882355, 0.43137255, 1)
+theme_override_font_sizes/font_size = 28
+text = "VOLVER"
+
+[node name="GameOverPanel" type="PanelContainer" parent="LayerMenus" unique_id=352902184]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(550, 450)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -225.0
+offset_right = 275.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(275, 225)
+theme_override_styles/panel = SubResource("StyleBoxFlat_qxrlw")
+
+[node name="GameOverContainer" type="MarginContainer" parent="LayerMenus/GameOverPanel" unique_id=201882439]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="GameOverBoxContainer" type="VBoxContainer" parent="LayerMenus/GameOverPanel/GameOverContainer" unique_id=2072145148]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="GameOverTitleLabel" type="Label" parent="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer" unique_id=1717289601]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65895414, 0.27546778, 0.96448725, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/font_size = 80
+text = "¡Juego terminado!"
+horizontal_alignment = 1
+
+[node name="GameOverSeparator" type="HSeparator" parent="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer" unique_id=1814383119]
+modulate = Color(1, 0.7176471, 1, 1)
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer" unique_id=165682745]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Puntaje:"
+horizontal_alignment = 1
+
+[node name="GameOverScoreLabel" type="Label" parent="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer" unique_id=1639973577]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.46666667, 0.65882355, 0.43137255, 1)
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer" unique_id=407788877]
+custom_minimum_size = Vector2(500, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_r7stt")
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 28
+text = "VOLVER A INTENTAR"
+
+[node name="ExitButton" type="Button" parent="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer" unique_id=273507834]
+custom_minimum_size = Vector2(200, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("3_r7stt")
+theme_override_colors/font_outline_color = Color(0.46666667, 0.65882355, 0.43137255, 1)
+text = "SALIR"
+
+[connection signal="text_changed" from="LineEditMarginContainer/LineEditGridContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer/ChangeHandButton" to="." method="_on_change_hand_button_pressed"]
+[connection signal="pressed" from="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="LayerMenus/GameStartPanel/GameStartContainer/GameStartBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="LayerMenus/GameOverPanel/GameOverContainer/GameOverBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

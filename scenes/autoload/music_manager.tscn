@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dba8vh5xobxx4"]
+
+[ext_resource type="Script" uid="uid://bqvoeiuphceym" path="res://scripts/autoload/music_manager.gd" id="1_4y3dx"]
+[ext_resource type="AudioStream" uid="uid://ceb5amyb2ausn" path="res://assets/audio/music/pool_party_loopable.ogg" id="1_6b4sy"]
+
+[node name="MusicManager" type="Node" unique_id=1076502481]
+script = ExtResource("1_4y3dx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1761680344]
+stream = ExtResource("1_6b4sy")
+volume_db = -15.0
+autoplay = true
+parameters/looping = true

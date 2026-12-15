@@ -1,0 +1,31 @@
+[gd_resource type="Theme" format=3 uid="uid://rxixillw8rua"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7q5fc"]
+bg_color = Color(0.56078434, 0.75686276, 0.5176471, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o7xlk"]
+bg_color = Color(0.46666667, 0.65882355, 0.43137255, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1n4i"]
+bg_color = Color(0.36862746, 0.5568628, 0.3372549, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(1, 1, 1, 1)
+
+[resource]
+Button/font_sizes/fon_color = 16
+Button/font_sizes/font_size = 28
+Button/fonts/font = null
+Button/styles/hover = SubResource("StyleBoxFlat_7q5fc")
+Button/styles/normal = SubResource("StyleBoxFlat_o7xlk")
+Button/styles/pressed = SubResource("StyleBoxFlat_e1n4i")

@@ -1,0 +1,393 @@
+[gd_scene format=3 uid="uid://iw5rc11qgint"]
+
+[ext_resource type="Theme" uid="uid://rxixillw8rua" path="res://ui/themes/TemaPrincipal.tres" id="1_vpve5"]
+[ext_resource type="Script" uid="uid://dxvfsagmu7pi3" path="res://scripts/game_modes/library.gd" id="2_s8lef"]
+[ext_resource type="Theme" uid="uid://bavbj6bde831f" path="res://ui/themes/TemaBiblioteca.tres" id="3_rs0c7"]
+[ext_resource type="PackedScene" uid="uid://ddjdybqru3vkl" path="res://scenes/components/hand_viewer.tscn" id="4_3deqm"]
+[ext_resource type="Texture2D" uid="uid://bxt5ikoyabuk" path="res://assets/ui/ArrowLeft-Bold.png" id="5_dkr74"]
+[ext_resource type="Texture2D" uid="uid://bgyg5efnjwwfk" path="res://assets/ui/ArrowRight-Bold.png" id="6_hmu8d"]
+
+[sub_resource type="Gradient" id="Gradient_e0wy2"]
+colors = PackedColorArray(0.54509807, 0.36078432, 0.9647059, 0.2509804, 0.16470589, 0.11764706, 0.28235295, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gy1gk"]
+gradient = SubResource("Gradient_e0wy2")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vdanu"]
+bg_color = Color(0.1764706, 0.13333334, 0.26666668, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.13333334)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="Theme" id="Theme_hp3p4"]
+
+[node name="Biblioteca" type="Control" unique_id=1724324108]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -2.0
+offset_right = 3.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_vpve5")
+script = ExtResource("2_s8lef")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2103838175]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.0627451, 0.2, 1)
+
+[node name="LightBackground" type="TextureRect" parent="." unique_id=158634756]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_gy1gk")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="PanelButtons" type="PanelContainer" parent="." unique_id=1083640541]
+custom_minimum_size = Vector2(450, 500)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06614583
+anchor_top = 0.40662572
+anchor_right = 0.06614583
+anchor_bottom = 0.40662572
+offset_top = -296.15576
+offset_right = 450.0
+offset_bottom = 203.84424
+grow_vertical = 2
+scale = Vector2(1.3388108, 1.3388108)
+theme_override_styles/panel = SubResource("StyleBoxFlat_vdanu")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelButtons" unique_id=1792440405]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelButtons/MarginContainer" unique_id=1370568060]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelButtons/MarginContainer/VBoxContainer" unique_id=519599124]
+layout_mode = 2
+theme = ExtResource("3_rs0c7")
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="FirstTabButton" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2118424351]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "A - Ñ"
+
+[node name="LastTabButton" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/HBoxContainer" unique_id=731254431]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "O - Z"
+
+[node name="BoxContainer" type="BoxContainer" parent="PanelButtons/MarginContainer/VBoxContainer" unique_id=553002573]
+layout_mode = 2
+alignment = 1
+
+[node name="FirstTabContainer" type="GridContainer" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer" unique_id=1052661603]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_rs0c7")
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="A" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=218209366]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "A"
+
+[node name="B" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=78198528]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "B"
+
+[node name="C" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=1705409179]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "C"
+
+[node name="D" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=1565007612]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "D"
+
+[node name="E" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=752882749]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "E"
+
+[node name="F" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=1942137683]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "F"
+
+[node name="G" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=522943329]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "G"
+
+[node name="H" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=645411852]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "H"
+
+[node name="I" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=783741309]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "I"
+
+[node name="J" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=240885271]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "J"
+
+[node name="K" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=1409159831]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "K"
+
+[node name="L" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=587604364]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "L"
+
+[node name="M" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=617045252]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "M"
+
+[node name="N" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=1221466713]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "N"
+
+[node name="Ñ" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/FirstTabContainer" unique_id=1367803048]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "Ñ"
+
+[node name="LastTabContainer" type="GridContainer" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer" unique_id=671012231]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme = ExtResource("3_rs0c7")
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="O" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1930547089]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "O"
+
+[node name="P" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1264308745]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "P"
+
+[node name="Q" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=408257148]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "Q"
+
+[node name="R" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=364652971]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "R"
+
+[node name="S" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1945317628]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "S"
+
+[node name="T" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1383034669]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "T"
+
+[node name="U" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=832974295]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "U"
+
+[node name="V" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1414299570]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "V"
+
+[node name="W" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=587188942]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "W"
+
+[node name="X" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1276985629]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "X"
+
+[node name="Y" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1187154086]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "Y"
+
+[node name="Z" type="Button" parent="PanelButtons/MarginContainer/VBoxContainer/BoxContainer/LastTabContainer" unique_id=1607674328]
+custom_minimum_size = Vector2(60, 80)
+layout_mode = 2
+text = "Z"
+
+[node name="HandViewport" parent="." unique_id=2133071717 instance=ExtResource("4_3deqm")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = -212.0
+offset_top = -577.0
+offset_right = 868.0
+offset_bottom = 503.0
+scale = Vector2(1.0253704, 1.0253704)
+pivot_offset = Vector2(548.8889, 578.8889)
+
+[node name="ArrowsContainer" type="HBoxContainer" parent="." unique_id=31700826]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1112.0
+offset_top = -362.0
+offset_right = -112.0
+offset_bottom = -212.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("3_rs0c7")
+theme_override_constants/separation = 550
+alignment = 1
+
+[node name="PreviousArrowContainer" type="BoxContainer" parent="ArrowsContainer" unique_id=1464226252]
+layout_mode = 2
+
+[node name="PreviousButton" type="Button" parent="ArrowsContainer/PreviousArrowContainer" unique_id=925428619]
+layout_mode = 2
+icon = ExtResource("5_dkr74")
+flat = true
+
+[node name="NextArrowContainer" type="BoxContainer" parent="ArrowsContainer" unique_id=2022186496]
+layout_mode = 2
+alignment = 1
+
+[node name="NextButton" type="Button" parent="ArrowsContainer/NextArrowContainer" unique_id=474694884]
+layout_mode = 2
+icon = ExtResource("6_hmu8d")
+flat = true
+
+[node name="HSlider" type="HSlider" parent="." unique_id=817352891]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4296875
+anchor_top = 0.79907405
+anchor_right = 1.4296876
+anchor_bottom = 0.82376534
+offset_right = -970.00024
+offset_bottom = 23.333435
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ChangeHandButton" type="Button" parent="." unique_id=1956178124]
+layout_mode = 0
+offset_left = 792.0
+offset_top = 151.84424
+offset_right = 967.0
+offset_bottom = 236.84424
+theme = ExtResource("3_rs0c7")
+theme_override_font_sizes/font_size = 30
+text = "CAMBIAR"
+
+[node name="BackButton" type="Button" parent="." unique_id=1069744295]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 853.84424
+offset_right = 517.0
+offset_bottom = 935.84424
+theme_override_font_sizes/font_size = 30
+text = "VOLVER"
+
+[node name="CurrentLetterBox" type="BoxContainer" parent="." unique_id=1984752815]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -285.0
+offset_top = 166.0
+offset_right = -217.0
+offset_bottom = 305.0
+grow_horizontal = 0
+theme = SubResource("Theme_hp3p4")
+alignment = 1
+
+[node name="CurrentLetterContainer" type="MarginContainer" parent="CurrentLetterBox" unique_id=1961212231]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="CurrentLetterLabel" type="Label" parent="CurrentLetterBox/CurrentLetterContainer" unique_id=879227625]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 94
+
+[node name="MessageLabel" type="Label" parent="." unique_id=2087177977]
+layout_mode = 0
+offset_left = 1027.0
+offset_top = 921.0
+offset_right = 1578.0
+offset_bottom = 994.0
+theme_override_font_sizes/font_size = 20
+text = "Arrastra con el mouse para rotar la mano"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="PanelButtons/MarginContainer/VBoxContainer/HBoxContainer/FirstTabButton" to="." method="_on_first_tab_button_pressed"]
+[connection signal="pressed" from="PanelButtons/MarginContainer/VBoxContainer/HBoxContainer/LastTabButton" to="." method="_on_last_tab_button_pressed"]
+[connection signal="gui_input" from="HandViewport" to="." method="_on_hand_viewer_gui_input"]
+[connection signal="pressed" from="ArrowsContainer/PreviousArrowContainer/PreviousButton" to="." method="_on_previous_button_pressed"]
+[connection signal="pressed" from="ArrowsContainer/NextArrowContainer/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="ChangeHandButton" to="." method="_on_change_hand_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
